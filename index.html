@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Inbox.lv Ledus halle — Ledus noslodze</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="screen" id="screen">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <div class="topbar__logo-wrap" aria-label="inbox.lv ledus halle">
+          <img class="topbar__logo" src="logo.svg" alt="inbox.lv">
+          <span class="topbar__logo-sub">ledus halle</span>
+        </div>
+        <span class="topbar__divider" aria-hidden="true"></span>
+        <div class="topbar__title-group">
+          <h1 class="topbar__title">Ledus noslodze</h1>
+          <span class="topbar__week" id="week-range">Ielādē grafiku…</span>
+        </div>
+      </div>
+
+      <div class="topbar__live is-hidden" id="live-banner" aria-live="polite">
+        <span class="live-pill" id="live-pill">
+          <span class="live-pill__dot" aria-hidden="true"></span>
+          <span class="live-pill__label" id="live-label">TAGAD UZ LEDUS</span>
+        </span>
+        <span class="topbar__live-time" id="live-time"></span>
+        <span class="topbar__live-event" id="live-event"></span>
+      </div>
+
+      <div class="topbar__clock-group">
+        <div class="topbar__meta">
+          <span class="topbar__date" id="clock-date"></span>
+          <span class="topbar__status is-hidden" id="sync-status">Bezsaistes kešs</span>
+        </div>
+        <div class="topbar__clock" id="clock-time">--:--</div>
+      </div>
+    </header>
+
+    <main class="board" id="board" aria-label="Nedēļas ledus noslodzes grafiks">
+      <div class="board__state" id="board-state">Ielādē ledus noslodzes grafiku…</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

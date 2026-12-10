@@ -1,0 +1,25 @@
+DirectoryIndex index.html
+
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json .svg
+AddType font/woff2 .woff2
+
+<FilesMatch "^(config|config\.example)\.php$">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(lock|tmp|md)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^cache/ - [F,L]
+  RewriteRule ^scripts/ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "^api\.php$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
+</IfModule>
