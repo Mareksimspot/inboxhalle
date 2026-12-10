@@ -1,6 +1,6 @@
 # Inbox.lv Ledus halle — Ledus noslodze (UHD Signage)
 
-UHD landscape (3840×2160) ice rink weekly timetable designed for Spotlightsignage players, hosted at `https://max.lv/inboxhalle/`.
+UHD landscape (3840×2160) ice rink weekly timetable designed for Spotlightsignage players, hosted at `https://max.lv/Inboxhalle/`.
 
 ## How it works
 
@@ -25,7 +25,7 @@ Supported query parameters:
 
 Copy `config.example.php` to `config.php` to change `sheet_id`, `gid`, `cache_ttl`, or `timezone` without editing `api.php`.
 
-## Deploying to max.lv/inboxhalle/
+## Deploying to max.lv/Inboxhalle/
 
 ```bash
 chmod +x scripts/deploy-maxlv.sh

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Deploys the committed HEAD to https://max.lv/inboxhalle/ through the cPanel UAPI.
+# Deploys the committed HEAD to https://max.lv/Inboxhalle/ through the cPanel UAPI.
 # Needs CPANEL_API_TOKEN (cPanel -> Manage API Tokens, account superset) in the environment.
 # Usage: scripts/deploy-maxlv.sh
 set -euo pipefail
@@ -8,7 +8,7 @@ cd "$(git rev-parse --show-toplevel)"
 tok=$(printf %s "$CPANEL_API_TOKEN" | tr -d ' \r\n')
 AUTH="Authorization: cpanel superset:$tok"
 API=https://cpanel-5.hostnet.lv:2083
-ROOT=/home3/superset/max.lv/inboxhalle
+ROOT=/home3/superset/max.lv/Inboxhalle
 
 REL=/tmp/inboxhalle-release
 rm -rf "$REL" && mkdir -p "$REL"
@@ -66,4 +66,4 @@ for d in $(cd "$REL" && find . -mindepth 1 -type d | sed 's|^\./||' | sort); do 
 upload_dir .
 for d in $(cd "$REL" && find . -mindepth 1 -type d | sed 's|^\./||' | sort); do upload_dir "$d"; done
 rm -rf "$REL"
-echo "deployed $(git rev-parse --short HEAD) to https://max.lv/inboxhalle/"
+echo "deployed $(git rev-parse --short HEAD) to https://max.lv/Inboxhalle/"
