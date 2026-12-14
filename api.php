@@ -200,6 +200,9 @@ function parse_time_ranges(string $raw): array {
             $em = (int) $m[4];
             $startMin = $sh * 60 + $sm;
             $endMin = $eh * 60 + $em;
+            if ($endMin <= $startMin) {
+                $endMin += 1440;
+            }
             $label = sprintf('%02d:%02d – %02d:%02d', $sh, $sm, $eh, $em);
             $display[] = $label;
             $ranges[] = ['start' => $startMin, 'end' => $endMin, 'label' => $label];

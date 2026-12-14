@@ -191,7 +191,8 @@
       if (slot.empty || !slot.ranges || slot.ranges.length === 0) continue;
       for (k = 0; k < slot.ranges.length; k++) {
         rng = slot.ranges[k];
-        if (nowMin >= rng.start && nowMin < rng.end) {
+        var rngEnd = rng.end <= rng.start ? rng.end + 1440 : rng.end;
+        if (nowMin >= rng.start && nowMin < rngEnd) {
           result.activeRow = r;
           result.liveInfo = {
             kind: 'now',
@@ -233,8 +234,10 @@
     if (!slot.ranges || slot.ranges.length === 0) return false;
     var maxEnd = -1;
     for (var i = 0; i < slot.ranges.length; i++) {
-      if (slot.ranges[i].end > maxEnd) {
-        maxEnd = slot.ranges[i].end;
+      var rng = slot.ranges[i];
+      var end = rng.end <= rng.start ? rng.end + 1440 : rng.end;
+      if (end > maxEnd) {
+        maxEnd = end;
       }
     }
     return maxEnd > 0 && nowMin >= maxEnd;
