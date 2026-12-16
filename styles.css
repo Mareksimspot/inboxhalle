@@ -122,22 +122,22 @@ body {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 0.7rem 0.95rem 0.8rem;
-  gap: 0.7rem;
+  padding: 0.45rem 0.55rem 0.5rem;
+  gap: 0.45rem;
 }
 
 /* Top header bar */
 .topbar {
   flex: 0 0 auto;
-  height: 4.5rem;
+  height: 4.55rem;
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-card);
-  padding: 0 1.35rem;
+  padding: 0 1.2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1rem;
   box-shadow: 0 0.12rem 0.45rem rgba(15, 23, 42, 0.05);
 }
 
@@ -187,7 +187,7 @@ body {
 }
 
 .topbar__title {
-  font-size: 1.42rem;
+  font-size: 1.65rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
@@ -195,7 +195,7 @@ body {
 }
 
 .topbar__week {
-  font-size: 0.96rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--brand-red);
   background: var(--brand-red-soft);
@@ -214,8 +214,8 @@ body {
   background: var(--brand-red-soft);
   border: 1.5px solid var(--brand-red-border);
   border-radius: var(--radius-pill);
-  padding: 0.4rem 1.1rem 0.4rem 0.5rem;
-  max-width: 44rem;
+  padding: 0.38rem 1.05rem 0.38rem 0.48rem;
+  max-width: 48rem;
   min-width: 0;
 }
 
@@ -230,7 +230,7 @@ body {
   gap: 0.42rem;
   background: var(--brand-red);
   color: #FFFFFF;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   padding: 0.28rem 0.72rem;
@@ -262,7 +262,7 @@ body {
 }
 
 .topbar__live-time {
-  font-size: 0.94rem;
+  font-size: 1.12rem;
   font-weight: 800;
   color: var(--brand-red-dark);
   font-variant-numeric: tabular-nums;
@@ -275,7 +275,7 @@ body {
 }
 
 .topbar__live-event {
-  font-size: 0.98rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--ink-primary);
   white-space: nowrap;
@@ -287,7 +287,7 @@ body {
 .topbar__clock-group {
   display: flex;
   align-items: center;
-  gap: 1.05rem;
+  gap: 1rem;
   flex-shrink: 0;
 }
 
@@ -299,14 +299,14 @@ body {
 }
 
 .topbar__date {
-  font-size: 0.98rem;
+  font-size: 1.14rem;
   font-weight: 700;
   color: var(--ink-secondary);
   white-space: nowrap;
 }
 
 .topbar__status {
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -318,13 +318,13 @@ body {
 }
 
 .topbar__clock {
-  font-size: 2.55rem;
+  font-size: 2.9rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--ink-primary);
   font-variant-numeric: tabular-nums;
-  min-width: 7.4rem;
+  min-width: 8.3rem;
   text-align: right;
 }
 
@@ -333,7 +333,7 @@ body {
   flex: 1 1 0;
   min-height: 0;
   display: flex;
-  gap: 0.48rem;
+  gap: 0.34rem;
 }
 
 .board__state {
@@ -344,9 +344,18 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-card);
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 600;
   color: var(--ink-secondary);
+}
+
+.board__state--loading {
+  opacity: 0;
+  animation: state-delay 0.25s ease 0.45s forwards;
+}
+
+@keyframes state-delay {
+  to { opacity: 1; }
 }
 
 /* Individual day column */
@@ -374,12 +383,12 @@ body {
   flex: 0 0 auto;
   background: var(--brand-red);
   color: #FFFFFF;
-  padding: 0.65rem 0.72rem 0.62rem;
+  padding: 0.54rem 0.66rem 0.5rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.14rem;
-  min-height: 3.95rem;
+  gap: 0.12rem;
+  min-height: 4.25rem;
 }
 
 .day-col--today .day-col__header {
@@ -390,35 +399,35 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .day-col__weekday {
-  font-size: 1.08rem;
+  font-size: 1.34rem;
   font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   white-space: nowrap;
 }
 
 .day-col__today-badge {
-  font-size: 0.64rem;
+  font-size: 0.74rem;
   font-weight: 800;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--brand-red-dark);
   background: #FFFFFF;
   border-radius: var(--radius-pill);
-  padding: 0.16rem 0.52rem;
+  padding: 0.15rem 0.5rem;
   flex-shrink: 0;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 .day-col__date {
-  font-size: 0.85rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.15;
+  color: rgba(255, 255, 255, 0.93);
+  line-height: 1.14;
   white-space: nowrap;
 }
 
@@ -444,21 +453,22 @@ body {
 }
 
 .slot__time {
-  flex: 0 0 38%;
-  width: 38%;
+  flex: 0 0 38.5%;
+  width: 38.5%;
   background: var(--bg-time);
   color: var(--ink-primary);
-  font-size: 0.82rem;
+  font-size: 1.02rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 1.24;
-  letter-spacing: -0.015em;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  word-spacing: -0.14em;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0.2rem 0.34rem;
+  padding: 0.14rem 0.16rem;
   border-right: 1px solid rgba(15, 23, 42, 0.08);
   white-space: nowrap;
 }
@@ -468,9 +478,9 @@ body {
 }
 
 .slot__time--multi {
-  font-size: 0.74rem;
-  line-height: 1.22;
-  gap: 0.12rem;
+  font-size: 0.92rem;
+  line-height: 1.14;
+  gap: 0.08rem;
 }
 
 .slot__event {
@@ -478,13 +488,14 @@ body {
   min-width: 0;
   background: var(--bg-card);
   color: var(--ink-primary);
-  font-size: 0.87rem;
+  font-size: 1.16rem;
   font-weight: 700;
-  line-height: 1.22;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0.24rem 0.58rem;
+  padding: 0.14rem 0.42rem;
   overflow: hidden;
   overflow-wrap: break-word;
   word-break: normal;
@@ -500,16 +511,16 @@ body {
 .slot__tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.26rem;
+  gap: 0.24rem;
   align-self: flex-start;
-  margin-bottom: 0.14rem;
-  font-size: 0.58rem;
+  margin-bottom: 0.1rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 0.1rem 0.42rem;
+  padding: 0.08rem 0.4rem;
   border-radius: 0.22rem;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 /* Empty slot styling */
@@ -581,27 +592,27 @@ body {
 
 /* Automatic density scaling if a week has many rows */
 .board--compact .slot__time {
-  font-size: 0.72rem;
+  font-size: 0.9rem;
 }
 .board--compact .slot__time--multi {
-  font-size: 0.66rem;
+  font-size: 0.8rem;
 }
 .board--compact .slot__event {
-  font-size: 0.76rem;
-  line-height: 1.18;
-  padding: 0.16rem 0.46rem;
+  font-size: 1rem;
+  line-height: 1.14;
+  padding: 0.12rem 0.38rem;
 }
 
 .board--ultra .slot__time {
-  font-size: 0.66rem;
+  font-size: 0.82rem;
 }
 .board--ultra .slot__time--multi {
-  font-size: 0.6rem;
+  font-size: 0.72rem;
 }
 .board--ultra .slot__event {
-  font-size: 0.7rem;
-  line-height: 1.14;
-  padding: 0.12rem 0.4rem;
+  font-size: 0.88rem;
+  line-height: 1.12;
+  padding: 0.1rem 0.34rem;
 }
 .board--ultra .slot__tag {
   display: none;

@@ -4,6 +4,7 @@
   var REFRESH_MS = 180000; // 3 minutes silent background refresh
   var HIGHLIGHT_MS = 15000; // re-evaluate active/next session every 15s
   var CLOCK_MS = 1000;
+  var STORAGE_KEY = 'inboxhalle_schedule_v1';
 
   var LV_WEEKDAYS = [
     'Svētdiena', 'Pirmdiena', 'Otrdiena', 'Trešdiena',
@@ -27,6 +28,8 @@
 
   var currentData = null;
   var failedPolls = 0;
+  var lastRenderKey = null;
+  var pollInFlight = false;
 
   // Query parameters for QA / previewing any date & time:
   //   ?now=2026-12-10T16:30  or  ?date=2026-12-10&time=16:30
@@ -260,6 +263,17 @@
     liveEventEl.textContent = state.liveInfo.event;
   }
 
+  function getDataSignature(data) {
+    if (!data._sig) {
+      data._sig = JSON.stringify({
+        w: data.weekRange || '',
+        r: data.rowCount || 0,
+        d: data.days || []
+      });
+    }
+    return data._sig;
+  }
+
   function renderSchedule(data) {
     if (!data || !data.days || data.days.length === 0) {
       return;
@@ -269,6 +283,27 @@
     var nowMin = now.getHours() * 60 + now.getMinutes();
     var state = evaluateDayStates(data, now);
 
+    var pastBits = '';
+    if (state.todayIndex !== -1 && data.days[state.todayIndex]) {
+      var todaySlots = data.days[state.todayIndex].slots || [];
+      for (var p = 0; p < todaySlots.length; p++) {
+        pastBits += (!todaySlots[p].empty && isSlotPast(todaySlots[p], nowMin)) ? '1' : '0';
+      }
+    }
+
+    var renderKey =
+      state.todayIndex + '|' +
+      state.activeRow + '|' +
+      state.nextRow + '|' +
+      pastBits + '|' +
+      getDataSignature(data);
+
+    if (renderKey === lastRenderKey) {
+      return;
+    }
+    lastRenderKey = renderKey;
+
+    weekRangeEl.className = 'topbar__week';
     weekRangeEl.textContent = data.weekRange || 'Nedēļas grafiks';
     updateLiveBanner(state);
 
@@ -395,30 +430,72 @@
     syncStatusEl.className = visible ? 'topbar__status' : 'topbar__status is-hidden';
   }
 
+  function readStoredSchedule() {
+    try {
+      if (!window.localStorage) return null;
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.ok && parsed.days && parsed.days.length > 0) {
+        return parsed;
+      }
+    } catch (e) {
+      // ignore storage errors on restricted signage WebViews
+    }
+    return null;
+  }
+
+  function writeStoredSchedule(data) {
+    try {
+      if (!window.localStorage) return;
+      var copy = {
+        ok: true,
+        weekRange: data.weekRange || '',
+        rowCount: data.rowCount || 0,
+        days: data.days || [],
+        fetchedAt: data.fetchedAt || ''
+      };
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
+    } catch (e) {
+      // ignore storage quota/privacy errors
+    }
+  }
+
+  function applyScheduleData(data, persist) {
+    currentData = data;
+    if (!simulatedBase && data.serverTime) {
+      var parsedServer = parseWallClock(data.serverTime);
+      if (parsedServer) {
+        serverWallBase = parsedServer;
+        serverSyncMs = new Date().getTime();
+        updateClock();
+      }
+    }
+    if (persist) {
+      writeStoredSchedule(data);
+    }
+    setOfflineBadge(!!data.stale);
+    renderSchedule(currentData);
+  }
+
   function fetchSchedule() {
+    if (pollInFlight) return;
+    pollInFlight = true;
+
     var xhr = new XMLHttpRequest();
     xhr.open('GET', 'api.php?_=' + new Date().getTime(), true);
     xhr.timeout = 12000;
 
     xhr.onreadystatechange = function () {
       if (xhr.readyState !== 4) return;
+      pollInFlight = false;
 
       if (xhr.status >= 200 && xhr.status < 300) {
         try {
           var data = JSON.parse(xhr.responseText);
           if (data && data.ok && data.days && data.days.length > 0) {
-            currentData = data;
-            if (!simulatedBase && data.serverTime) {
-              var parsedServer = parseWallClock(data.serverTime);
-              if (parsedServer) {
-                serverWallBase = parsedServer;
-                serverSyncMs = new Date().getTime();
-                updateClock();
-              }
-            }
             failedPolls = 0;
-            setOfflineBadge(!!data.stale);
-            renderSchedule(currentData);
+            applyScheduleData(data, true);
             return;
           }
         } catch (e) {
@@ -442,6 +519,17 @@
 
   updateRootScale();
   updateClock();
+
+  var initialData = window.__INITIAL_SCHEDULE__;
+  if (initialData && initialData.ok && initialData.days && initialData.days.length > 0) {
+    applyScheduleData(initialData, true);
+  } else {
+    var storedData = readStoredSchedule();
+    if (storedData) {
+      applyScheduleData(storedData, false);
+    }
+  }
+
   fetchSchedule();
 
   window.addEventListener('resize', updateRootScale);

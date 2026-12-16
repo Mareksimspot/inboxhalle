@@ -1,4 +1,4 @@
-DirectoryIndex index.html
+DirectoryIndex index.php index.html
 
 AddDefaultCharset UTF-8
 AddCharset UTF-8 .html .css .js .json .svg
